@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministerio de Ayuda • Transformando Vidas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+            --white: #ffffff;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 6rem 10%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-donate {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-donate:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        .btn-volunteer {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-volunteer:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ===== DONATION OPTIONS ===== */
+        .donation-options {
+            padding: 5rem 10%;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .donation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .donation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .donation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .donation-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .donation-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .donation-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .donation-card ul {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .donation-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .donation-card ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ===== NEEDS LIST ===== */
+        .needs-section {
+            padding: 5rem 10%;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .needs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .need-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+        }
+
+        .need-item.urgent {
+            border-left-color: var(--danger);
+        }
+
+        .need-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .need-item .category {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .need-item .quantity {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .urgent-badge {
+            display: inline-block;
+            background: var(--danger);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            padding: 5rem 10%;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            border: 1px solid #e9ecef;
+        }
+
+        .testimonial-card::before {
+            content: """;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 4rem;
+            color: rgba(102, 126, 234, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .testimonial-info h4 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-info p {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* ===== TRANSPARENCY ===== */
+        .transparency-section {
+            padding: 5rem 10%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: rgba(255, 255, 255, 1);
+            text-align: center;
+        }
+
+        .transparency-section .section-title h2 {
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .transparency-section .section-title p {
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .transparency-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .transparency-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .transparency-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .transparency-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .transparency-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .transparency-card p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* ===== VOLUNTEER ===== */
+        .volunteer-section {
+            padding: 5rem 10%;
+            background: var(--white);
+        }
+
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .volunteer-role {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .volunteer-role:hover {
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        .volunteer-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .volunteer-role h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .volunteer-role p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== BLOG/UPDATES ===== */
+        .blog-section {
+            padding: 5rem 10%;
+            background: #f8f9fa;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .blog-post h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-post p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* ===== CHAT BUTTON ===== */
+        .chat-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 10%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero {
+                padding: 4rem 5%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .donation-options,
+            .needs-section,
+            .testimonials-section,
+            .transparency-section,
+            .volunteer-section,
+            .blog-section,
+            footer {
+                padding: 3rem 5%;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hands-helping"></i>
+            <span>WeGotIt</span>
+        </div>
+        <div class="nav-links">
+            <a href="#donar">Donar</a>
+            <a href="#necesidades">Necesidades</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#voluntarios">Voluntariado</a>
+            <a href="#blog">Noticias</a>
+        </div>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <a href="#donar" class="cta-button">
+            <i class="fas fa-heart"></i> Donar Ahora
+        </a>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transformando Vidas con Amor y Esperanza</h1>
+            <p>Ayudamos a personas en situación de vulnerabilidad, adictos en recuperación y familias en crisis. Tu donación cambia vidas.</p>
+            <div class="hero-buttons">
+                <a href="#donar" class="btn-hero btn-donate">
+                    <i class="fas fa-hand-holding-heart"></i> Hacer una Donación
+                </a>
+                <a href="#voluntarios" class="btn-hero btn-volunteer">
+                    <i class="fas fa-users"></i> Ser Voluntario
+                </a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">+500</div>
+                    <div class="stat-label">Vidas Transformadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+200</div>
+                    <div class="stat-label">Familias Ayudadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+50</div>
+                    <div class="stat-label">Voluntarios Activos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DONATION OPTIONS ===== -->
+    <section class="donation-options" id="donar">
+        <div class="section-title">
+            <h2><i class="fas fa-gift"></i> Formas de Donar</h2>
+            <p>Tu generosidad puede llegar de muchas maneras. Elige la que mejor se adapte a ti.</p>
+        </div>
+        <div class="donation-grid">
+            <!-- Donación Monetaria -->
+            <div class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>Donación Monetaria</h3>
+                <p>Apoya directamente nuestros programas de ayuda y recuperación.</p>
+                <ul>
+                    <li>Transferencias bancarias</li>
+                    <li>Efectivo (presencial)</li>
+                    <li>Donaciones únicas o recurrentes</li>
+                    <li>100% de tu donación va a los beneficiarios</li>
+                </ul>
+                <a href="donar-dinero.html" class="btn-primary">
+    <i class="fas fa-money-bill-wave"></i> Donar Dinero
+</a>
+            </div>
+
+            <!-- Donación en Especie -->
+            <div class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h3>Donación en Especie</h3>
+                <p>Regala lo que ya no usas y cambia la vida de alguien que lo necesita.</p>
+                <ul>
+                    <li>Ropa y calzado</li>
+                    <li>Alimentos no perecederos</li>
+                    <li>Muebles y electrodomésticos</li>
+                    <li>Medicinas y artículos de higiene</li>
+                </ul>
+                <a href="donar-bienes.html" class="btn-primary">
+    <i class="fas fa-truck"></i> Donar Bienes
+</a>
+            </div>
+
+            <!-- Intercambio de Bienes -->
+            <div class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3>Sistema de Intercambio</h3>
+                <p>Conectamos a quienes tienen con quienes necesitan. Economía solidaria.</p>
+                <ul>
+                    <li>Publica lo que ofreces</li>
+                    <li>Solicita lo que necesitas</li>
+                    <li>Conexión directa segura</li>
+                    <li>Comunidad de apoyo mutuo</li>
+                </ul>
+               <a href="intercambiar.html" class="btn-primary">
+    <i class="fas fa-sync"></i> Intercambiar Bienes
+</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEEDS LIST ===== -->
+    <section class="needs-section" id="necesidades">
+        <div class="section-title">
+            <h2><i class="fas fa-list-check"></i> Necesidades Actuales</h2>
+            <p>Estas son las necesidades más urgentes de nuestro ministerio. ¡Tu ayuda es vital!</p>
+        </div>
+        <div class="needs-grid">
+            <div class="need-item urgent">
+                <span class="urgent-badge">URGENTE</span>
+                <span class="category">Alimentación</span>
+                <h4>Alimentos no perecederos</h4>
+                <span class="quantity">50 bolsas de arroz</span>
+            </div>
+            <div class="need-item">
+                <span class="category">Ropa</span>
+                <h4>Ropa de hombre (tallas M-L)</h4>
+                <span class="quantity">30 conjuntos completos</span>
+            </div>
+            <div class="need-item urgent">
+                <span class="urgent-badge">URGENTE</span>
+                <span class="category">Hogar</span>
+                <h4>Colchones nuevos</h4>
+                <span class="quantity">15 unidades</span>
+            </div>
+            <div class="need-item">
+                <span class="category">Higiene</span>
+                <h4>Artículos de aseo personal</h4>
+                <span class="quantity">100 kits completos</span>
+            </div>
+            <div class="need-item">
+                <span class="category">Electrodomésticos</span>
+                <h4>Refrigeradores</h4>
+                <span class="quantity">3 unidades</span>
+            </div>
+            <div class="need-item">
+                <span class="category">Medicamentos</span>
+                <h4>Medicinas básicas</h4>
+                <span class="quantity">Variedad</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials-section" id="testimonios">
+        <div class="section-title">
+            <h2><i class="fas fa-quote-left"></i> Historias de Transformación</h2>
+            <p>Testimonios reales de personas que han encontrado esperanza y una nueva vida.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-profile">
+                    <div class="testimonial-img">C</div>
+                    <div class="testimonial-info">
+                        <h4>Carlos M.</h4>
+                        <p>En recuperación - 2 años</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    Llegué al ministerio sin nada, destruido por las drogas. Aquí me dieron una familia que creyó en mí cuando yo ya no creía en mí mismo.
+                </p>
+                <span class="testimonial-date">Marzo 2025</span>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-profile">
+                    <div class="testimonial-img">M</div>
+                    <div class="testimonial-info">
+                        <h4>María G.</h4>
+                        <p>Beneficiaria - 6 meses</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    Perdí mi casa y mi trabajo. Dormía en la calle con mis hijos. El ministerio me recibió con los brazos abiertos y me ayudó a reconstruir mi vida.
+                </p>
+                <span class="testimonial-date">Noviembre 2025</span>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-profile">
+                    <div class="testimonial-img">R</div>
+                    <div class="testimonial-info">
+                        <h4>Roberto L.</h4>
+                        <p>Voluntario y ex-beneficiario</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    El alcohol me quitó todo. En el ministerio encontré no solo recuperación, sino propósito. Hoy soy voluntario y acompaño a otros en su camino.
+                </p>
+                <span class="testimonial-date">Enero 2026</span>
+            </div>
+            <a href="testimonio.html" class="add-testimonial-btn">✚ Comparte tu Historia</a>
+        </div>
+    </section>
+
+    <!-- ===== TRANSPARENCY ===== -->
+    <section class="transparency-section">
+        <div class="section-title">
+            <h2><i class="fas fa-chart-line"></i> Transparencia y Seguimiento</h2>
+            <p>Creemos en la transparencia total. Aquí puedes ver cómo se utilizan tus donaciones.</p>
+        </div>
+        <div class="transparency-cards">
+            <div class="transparency-card">
+                <div class="transparency-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h3>Reportes Mensuales</h3>
+                <p>Publicamos informes detallados de ingresos y egresos cada mes.</p>
+            </div>
+            <div class="transparency-card">
+                <div class="transparency-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <h3>Distribución de Fondos</h3>
+                <p>90% directamente a beneficiarios, 10% para operación del ministerio.</p>
+            </div>
+            <div class="transparency-card">
+                <div class="transparency-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Fotos y Videos</h3>
+                <p>Documentamos cada entrega y proyecto para que veas el impacto real.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VOLUNTEER ===== -->
+    <section class="volunteer-section" id="voluntarios">
+        <div class="section-title">
+            <h2><i class="fas fa-handshake"></i> Únete como Voluntario</h2>
+            <p>Tu tiempo y talento son tan valiosos como cualquier donación. Ayuda a transformar vidas.</p>
+        </div>
+        <div class="volunteer-grid">
+            <div class="volunteer-role">
+                <div class="volunteer-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h4>Cocina y Alimentación</h4>
+                <p>Preparar comidas para los beneficiarios del ministerio.</p>
+            </div>
+            <div class="volunteer-role">
+                <div class="volunteer-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h4>Consejería</h4>
+                <p>Acompañar y orientar a personas en recuperación.</p>
+            </div>
+            <div class="volunteer-role">
+                <div class="volunteer-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h4>Clasificación de Donaciones</h4>
+                <p>Organizar y distribuir donaciones en especie.</p>
+            </div>
+            <div class="volunteer-role">
+                <div class="volunteer-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h4>Divulgación</h4>
+                <p>Ayudar con redes sociales y difusión del ministerio.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="voluntario.html" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+    <i class="fas fa-user-plus"></i> Registrarse como Voluntario
+</a>
+        </div>
+    </section>
+
+    <!-- ===== BLOG/UPDATES ===== -->
+    <section class="blog-section" id="blog">
+        <div class="section-title">
+            <h2><i class="fas fa-newspaper"></i> Últimas Noticias</h2>
+            <p>Mantente informado sobre nuestras actividades, logros y próximos eventos.</p>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-post">
+                <div class="blog-content">
+                    <span class="blog-date">5 Feb 2026</span>
+                    <h4>Nuevo albergue inaugurado</h4>
+                    <p>Gracias a la generosidad de nuestros donantes, inauguramos un nuevo albergue que podrá atender a 20 personas más.</p>
+                    <a href="#" class="blog-read-more">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-post">
+                <div class="blog-content">
+                    <span class="blog-date">28 Ene 2026</span>
+                    <h4>Campaña de invierno exitosa</h4>
+                    <p>Recaudamos más de 500 cobijas y abrigos para personas en situación de calle. ¡Gracias a todos los que participaron!</p>
+                    <a href="#" class="blog-read-more">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-post">
+                <div class="blog-content">
+                    <span class="blog-date">15 Ene 2026</span>
+                    <h4>Historia de éxito: Juan</h4>
+                    <p>Juan lleva un año libre de adicciones y hoy tiene trabajo estable. Su testimonio inspira a muchos.</p>
+                    <a href="#" class="blog-read-more">Leer más →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CHAT BUTTON ===== -->
+    <div class="chat-button" onclick="window.location.href='contacto.html'" title="Chatear con nosotros">
+    <i class="fas fa-comments"></i>
+</div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Casa de Paz Tepito</h4>
+                <p>Transformando vidas con amor, fe y esperanza. Ayudamos a personas en situación de vulnerabilidad y adictos en recuperación.</p>
+                <p><i class="fas fa-map-marker-alt"></i>Granada 102, Morelos, Cuauhtémoc, 06200 Ciudad de México, CDMX</p>
+                <p><i class="fas fa-phone"></i> 55 2390 2978</p>
+                <p><i class="fas fa-envelope"></i> casadepaztepito@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#donar">Donar</a></li>
+                    <li><a href="#necesidades">Necesidades</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#voluntarios">Voluntariado</a></li>
+                    <li><a href="#blog">Noticias</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Donaciones</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Donación Monetaria</a></li>
+                    <li><a href="#">Donación en Especie</a></li>
+                    <li><a href="#">Sistema de Intercambio</a></li>
+                    <li><a href="#">Donaciones Recurrentes</a></li>
+                    <li><a href="#">Transparencia</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.facebook.com/tu-pagina" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="https://www.instagram.com/tu-cuenta" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    <li><a href="https://www.youtube.com/@CasadePazTepito" target="_blank"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Casa de Paz Tepito. Todos los derechos reservados.</p>
+            <p>Diseñado con ❤️ para servir a la comunidad</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Chat button alert (simulación)
+        document.querySelector('.chat-button').addEventListener('click', function() {
+            alert('¡Hola! 👋\n\nGracias por contactarnos. Pronto implementaremos un sistema de chat en vivo.\n\nMientras tanto, puedes escribirnos a:\n📧 [tu-email@ministerio.com]\n📱 [tu-whatsapp]');
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+
+        // Window resize handler for mobile menu
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navLinks.style.display = 'flex';
+            }
+        });
+    </script>
+
+</body>
+</html>

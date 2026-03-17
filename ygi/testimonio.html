@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compartir Testimonio - Ministerio de Ayuda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+            --white: #ffffff;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 2rem;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .back-btn {
+            background: white;
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .back-btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonial-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .story-guide {
+            background: #e7f3ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-guide h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .story-guide ul {
+            margin-left: 1.5rem;
+            color: var(--dark);
+        }
+
+        .story-guide ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .privacy-options {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-options h4 {
+            color: var(--warning);
+            margin-bottom: 0.8rem;
+        }
+
+        .privacy-options p {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .privacy-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .privacy-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .privacy-btn:hover,
+        .privacy-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 2rem 10px;
+            }
+
+            .testimonial-form {
+                padding: 1.5rem;
+            }
+
+            .privacy-btns {
+                flex-direction: column;
+            }
+
+            .privacy-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hands-helping"></i>
+            <span>Ministerio de Ayuda</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+        </div>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Volver
+        </a>
+    </nav>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-quote-left"></i> Comparte tu Testimonio</h1>
+            <p>Tu historia puede ser una luz de esperanza para alguien más. Cuéntanos cómo Dios ha transformado tu vida.</p>
+        </div>
+
+        <div class="testimonial-form">
+            <form id="testimonialForm">
+                <!-- Guía para el testimonio -->
+                <div class="story-guide">
+                    <h4><i class="fas fa-lightbulb"></i> Sugerencias para tu testimonio:</h4>
+                    <ul>
+                        <li><strong>Antes:</strong> ¿Cómo era tu vida antes de encontrar ayuda?</li>
+                        <li><strong>Encuentro:</strong> ¿Qué te llevó a buscar ayuda en el ministerio?</li>
+                        <li><strong>Cambio:</strong> ¿Qué ha cambiado en tu vida desde entonces?</li>
+                        <li><strong>Hoy:</strong> ¿Cómo es tu vida ahora?</li>
+                        <li><strong>Mensaje:</strong> ¿Qué le dirías a alguien en tu situación anterior?</li>
+                    </ul>
+                </div>
+
+                <!-- Información Personal -->
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Nombre *</label>
+                    <input type="text" id="name" name="name" required placeholder="Tu nombre (puede ser solo tu nombre o inicial)">
+                </div>
+
+                <div class="form-group">
+                    <label for="role"><i class="fas fa-user-tag"></i> Tu rol en el ministerio *</label>
+                    <select id="role" name="role" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="beneficiario">Beneficiario</option>
+                        <option value="ex-beneficiario">Ex-beneficiario</option>
+                        <option value="voluntario">Voluntario</option>
+                        <option value="donante">Donante</option>
+                        <option value="familiar">Familiar de beneficiario</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="time"><i class="fas fa-clock"></i> Tiempo relacionado con el ministerio *</label>
+                    <select id="time" name="time" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="menos-3m">Menos de 3 meses</option>
+                        <option value="3-6m">3-6 meses</option>
+                        <option value="6-12m">6-12 meses</option>
+                        <option value="1-2a">1-2 años</option>
+                        <option value="2a+">Más de 2 años</option>
+                    </select>
+                </div>
+
+                <!-- Testimonio -->
+                <div class="form-group">
+                    <label for="testimonial"><i class="fas fa-edit"></i> Tu testimonio *</label>
+                    <textarea id="testimonial" name="testimonial" required rows="8" placeholder="Escribe tu testimonio aquí..."></textarea>
+                    <p style="margin-top: 0.5rem; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Recomendamos entre 150-500 palabras para que sea más impactante.
+                    </p>
+                </div>
+
+                <!-- Privacidad -->
+                <div class="privacy-options">
+                    <h4><i class="fas fa-user-secret"></i> Privacidad de tu testimonio:</h4>
+                    <p>¿Cómo te gustaría que publicáramos tu testimonio?</p>
+                    <div class="privacy-btns">
+                        <div class="privacy-btn active" onclick="selectPrivacy('nombre-completo')">
+                            Nombre completo
+                        </div>
+                        <div class="privacy-btn" onclick="selectPrivacy('solo-nombre')">
+                            Solo nombre
+                        </div>
+                        <div class="privacy-btn" onclick="selectPrivacy="solo-inicial")">
+                            Solo inicial
+                        </div>
+                        <div class="privacy-btn" onclick="selectPrivacy('anonimo')">
+                            Anónimo
+                        </div>
+                    </div>
+                    <input type="hidden" id="privacy" name="privacy" value="nombre-completo" required>
+                </div>
+
+                <!-- Contacto (opcional) -->
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Correo electrónico (opcional)</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com">
+                    <p style="margin-top: 0.5rem; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Solo para contactarte si necesitamos más información.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Teléfono (opcional)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+52 123 456 7890">
+                </div>
+
+                <!-- Términos -->
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-right: 10px;">
+                        <span>Acepto que mi testimonio pueda ser publicado en la página web y redes sociales del ministerio</span>
+                    </label>
+                </div>
+
+                <!-- Botón de envío -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Enviar Testimonio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Seleccionar privacidad
+        function selectPrivacy(option) {
+            document.querySelectorAll('.privacy-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('privacy').value = option;
+        }
+
+        // Formulario
+        document.getElementById('testimonialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const testimonial = document.getElementById('testimonial').value;
+            const privacy = document.getElementById('privacy').value;
+            
+            if (testimonial.length < 50) {
+                alert('Por favor escribe un testimonio más completo (mínimo 50 caracteres)');
+                return;
+            }
+
+            // Simular envío
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+            setTimeout(() => {
+                let privacyText = '';
+                if (privacy === 'nombre-completo') privacyText = 'con tu nombre completo';
+                else if (privacy === 'solo-nombre') privacyText = 'mostrando solo tu nombre';
+                else if (privacy === 'solo-inicial') privacyText = 'mostrando solo tu inicial';
+                else privacyText = 'de forma anónima';
+
+                alert(`¡Gracias por compartir tu testimonio, ${name}!\n\n` +
+                      `Tu historia será revisada por nuestro equipo y publicada ${privacyText}.\n\n` +
+                      `Tu testimonio puede ser una luz de esperanza para muchas personas.\n\n` +
+                      `¡Dios te bendiga! 🙏`);
+                
+                // Reset form
+                document.getElementById('testimonialForm').reset();
+                document.querySelectorAll('.privacy-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.privacy-btn:first-child').classList.add('active');
+                document.getElementById('privacy').value = 'nombre-completo';
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Testimonio';
+            }, 1500);
+        });
+    </script>
+
+</body>
+</html>

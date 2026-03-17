@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donar Bienes - Ministerio de Ayuda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+            --white: #ffffff;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 2rem;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .back-btn {
+            background: white;
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .back-btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .donation-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-btn {
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .item-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .item-list h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 50px;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .item-row input {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .remove-item {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 0.3rem 0.6rem;
+            transition: all 0.3s;
+        }
+
+        .remove-item:hover {
+            background: #dc2626;
+            transform: scale(1.1);
+        }
+
+        .add-item-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .add-item-btn:hover {
+            background: #22c55e;
+            transform: translateY(-2px);
+        }
+
+        .delivery-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .delivery-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delivery-card:hover,
+        .delivery-card.selected {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .delivery-card.selected {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .delivery-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .delivery-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .delivery-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 2rem 10px;
+            }
+
+            .donation-form {
+                padding: 1.5rem;
+            }
+
+            .item-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-hands-helping"></i>
+            <span>Ministerio de Ayuda</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+        </div>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Volver
+        </a>
+    </nav>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-box-open"></i> Donación en Especie</h1>
+            <p>Regala lo que ya no usas y cambia la vida de alguien que lo necesita. Completa el formulario para coordinar tu donación.</p>
+        </div>
+
+        <div class="donation-form">
+            <form id="goodsForm">
+                <!-- Información Personal -->
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Nombre completo *</label>
+                    <input type="text" id="name" name="name" required placeholder="Tu nombre completo">
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Correo electrónico *</label>
+                    <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Teléfono *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+52 123 456 7890">
+                </div>
+
+                <div class="form-group">
+                    <label for="address"><i class="fas fa-map-marker-alt"></i> Dirección (para recolección) *</label>
+                    <textarea id="address" name="address" required rows="2" placeholder="Calle, número, colonia, ciudad, código postal"></textarea>
+                </div>
+
+                <!-- Categoría de Donación -->
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> Categoría de donación *</label>
+                    <div class="category-grid">
+                        <div class="category-btn" onclick="selectCategory('ropa')">Ropa</div>
+                        <div class="category-btn" onclick="selectCategory('alimentos')">Alimentos</div>
+                        <div class="category-btn" onclick="selectCategory('muebles')">Muebles</div>
+                        <div class="category-btn" onclick="selectCategory('electro')">Electrodomésticos</div>
+                        <div class="category-btn" onclick="selectCategory('higiene')">Higiene</div>
+                        <div class="category-btn" onclick="selectCategory('medicinas')">Medicinas</div>
+                        <div class="category-btn" onclick="selectCategory('otros')">Otros</div>
+                    </div>
+                    <input type="hidden" id="category" name="category" required>
+                </div>
+
+                <!-- Lista de Artículos -->
+                <div class="form-group">
+                    <label><i class="fas fa-list"></i> Artículos que deseas donar *</label>
+                    <div class="item-list">
+                        <h4>Lista de artículos:</h4>
+                        <div id="itemsContainer">
+                            <div class="item-row">
+                                <input type="text" placeholder="Nombre del artículo" required>
+                                <input type="number" placeholder="Cantidad" min="1" value="1" required>
+                                <button type="button" class="remove-item" onclick="removeItem(this)"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-item-btn" onclick="addItem()">
+                            <i class="fas fa-plus"></i> Agregar otro artículo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estado de los Artículos -->
+                <div class="form-group">
+                    <label for="condition"><i class="fas fa-star"></i> Estado general de los artículos *</label>
+                    <select id="condition" name="condition" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="nuevo">Nuevo (sin usar)</option>
+                        <option value="excelente">Excelente estado (poco uso)</option>
+                        <option value="bueno">Buen estado (usado pero funcional)</option>
+                        <option value="aceptable">Aceptable (con desgaste pero usable)</option>
+                    </select>
+                </div>
+
+                <!-- Método de Entrega -->
+                <div class="form-group">
+                    <label><i class="fas fa-truck"></i> Método de entrega *</label>
+                    <div class="delivery-options">
+                        <div class="delivery-card" onclick="selectDelivery('recoleccion')">
+                            <div class="delivery-icon">
+                                <i class="fas fa-truck-moving"></i>
+                            </div>
+                            <h4>Recolección</h4>
+                            <p>Nosotros pasamos por tus donaciones</p>
+                        </div>
+                        <div class="delivery-card" onclick="selectDelivery('entrega')">
+                            <div class="delivery-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h4>Entrega Personal</h4>
+                            <p>Tú traes las donaciones a nuestro centro</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="deliveryMethod" name="deliveryMethod" required>
+                </div>
+
+                <!-- Mensaje (opcional) -->
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> Comentarios adicionales (opcional)</label>
+                    <textarea id="message" name="message" rows="3" placeholder="Información adicional sobre los artículos, horarios de entrega, etc."></textarea>
+                </div>
+
+                <!-- Términos y condiciones -->
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-right: 10px;">
+                        <span>Confirmo que los artículos están en buen estado y son seguros para su uso. Acepto los <strong>términos y condiciones</strong>.</span>
+                    </label>
+                </div>
+
+                <!-- Botón de envío -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Enviar Solicitud de Donación
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Seleccionar categoría
+        function selectCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('category').value = category;
+        }
+
+        // Seleccionar método de entrega
+        function selectDelivery(method) {
+            document.querySelectorAll('.delivery-card').forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('deliveryMethod').value = method;
+        }
+
+        // Agregar nuevo artículo
+        function addItem() {
+            const container = document.getElementById('itemsContainer');
+            const newRow = document.createElement('div');
+            newRow.className = 'item-row';
+            newRow.innerHTML = `
+                <input type="text" placeholder="Nombre del artículo" required>
+                <input type="number" placeholder="Cantidad" min="1" value="1" required>
+                <button type="button" class="remove-item" onclick="removeItem(this)"><i class="fas fa-times"></i></button>
+            `;
+            container.appendChild(newRow);
+        }
+
+        // Eliminar artículo
+        function removeItem(button) {
+            const row = button.closest('.item-row');
+            if (document.querySelectorAll('.item-row').length > 1) {
+                row.remove();
+            } else {
+                alert('Debes tener al menos un artículo en la lista');
+            }
+        }
+
+        // Validar y enviar formulario
+        document.getElementById('goodsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const category = document.getElementById('category').value;
+            const deliveryMethod = document.getElementById('deliveryMethod').value;
+            
+            if (!category) {
+                alert('Por favor selecciona una categoría de donación');
+                return;
+            }
+            
+            if (!deliveryMethod) {
+                alert('Por favor selecciona un método de entrega');
+                return;
+            }
+
+            // Obtener lista de artículos
+            const items = [];
+            document.querySelectorAll('.item-row').forEach(row => {
+                const item = row.querySelector('input[type="text"]').value;
+                const quantity = row.querySelector('input[type="number"]').value;
+                items.push(`${item} (${quantity} unidad(es))`);
+            });
+
+            // Simular envío
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+            setTimeout(() => {
+                alert(`¡Gracias por tu donación, ${name}!\n\n` +
+                      `Categoría: ${category.charAt(0).toUpperCase() + category.slice(1)}\n` +
+                      `Artículos:\n${items.join('\n')}\n\n` +
+                      `Método de entrega: ${deliveryMethod === 'recoleccion' ? 'Recolección a domicilio' : 'Entrega personal'}\n\n` +
+                      `Te contactaremos al teléfono: ${phone}\n\n` +
+                      `¡Dios te bendiga por tu generosidad! 🙏`);
+                
+                // Resetear formulario
+                document.getElementById('goodsForm').reset();
+                document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.delivery-card').forEach(card => card.classList.remove('selected'));
+                document.getElementById('itemsContainer').innerHTML = `
+                    <div class="item-row">
+                        <input type="text" placeholder="Nombre del artículo" required>
+                        <input type="number" placeholder="Cantidad" min="1" value="1" required>
+                        <button type="button" class="remove-item" onclick="removeItem(this)"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Solicitud de Donación';
+            }, 1500);
+        });
+    </script>
+
+</body>
+</html>
